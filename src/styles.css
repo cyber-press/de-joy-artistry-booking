@@ -1667,3 +1667,10 @@ aside h2 {
   line-height: 1.55;
   color: var(--muted);
 }
+
+/* Stacked panels (reservation form): a clear section break above the next panel. */
+.wizard-main .panel + .panel {
+  margin-top: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
