@@ -86,3 +86,7 @@ shape and point `booking` at it. Nothing else changes.
   windows are separate add-on modules.
 - Bookings create no server-side record by design; the record is the
   WhatsApp conversation. Orders from the store are recorded in the admin.
+
+## Reservations (chef preset)
+
+The chef preset includes a `reservations` block in `src/config.ts` (dining-room image, time slots, seating, occasions). When present, the Book page gains a "Reserve a table" tab: a sub-page at `/book?view=reservations` with date, time-slot chips, party size, seating and occasion, ending in a WhatsApp reservation request the owner confirms personally. It is a request flow, not live table inventory: there is no seating chart or instant confirmation. The header's Reservations link (chef only) points at that tab.

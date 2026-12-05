@@ -455,9 +455,187 @@ function Services() {
     </>
   );
 }
+function ReserveForm() {
+  const r = booking.reservations!;
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const [date, setDate] = useState(""),
+    [time, setTime] = useState(""),
+    [party, setParty] = useState(booking.shapes[1] ?? booking.shapes[0]),
+    [seating, setSeating] = useState(r.seating[0]),
+    [occasion, setOccasion] = useState(r.occasions[0]),
+    [name, setName] = useState(""),
+    [phone, setPhone] = useState(""),
+    [notes, setNotes] = useState(""),
+    [error, setError] = useState("");
+  const dateLabel = date
+    ? new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "Not chosen yet";
+  const phoneOk = /^\+?[0-9 ()-]{10,20}$/.test(phone.trim());
+  const ready = !!(date && time && name.trim() && phoneOk);
+  const message = `Hello ${client.ownerName}, I would like to make a reservation at ${client.brandName}.\n\nRESERVATION\nDate: ${dateLabel}\nTime: ${time || "Not chosen yet"}\nParty size: ${party}\nSeating: ${seating}\nOccasion: ${occasion}\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nSpecial requests: ${notes || "None"}\n\nPlease confirm if this table is available.`;
+  const attempt = () => {
+    if (!date) return setError("Choose the date for your reservation.");
+    if (date < todayStr)
+      return setError("Choose today or a future date for your reservation.");
+    if (!time) return setError("Choose a time for your reservation.");
+    if (!name.trim()) return setError("Enter your name before preparing the request.");
+    if (!phoneOk)
+      return setError("Enter a valid WhatsApp number, including the country code.");
+    setError("");
+  };
+  const chips = (
+    items: string[],
+    value: string,
+    pick: (v: string) => void,
+  ) => (
+    <div className="chip-row">
+      {items.map((item) => (
+        <button
+          type="button"
+          key={item}
+          className={value === item ? "selected" : ""}
+          aria-pressed={value === item}
+          onClick={() => pick(item)}
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+  return (
+    <div className="wizard-layout">
+      <section className="wizard-main">
+        <Panel
+          title="Reserve a table"
+          text={`Pick a date, a time and your party size. ${client.ownerName} confirms every reservation personally.`}
+        >
+          <div className="reserve-fields">
+            <label className="reserve-label" htmlFor="res-date">
+              Date
+            </label>
+            <input
+              id="res-date"
+              type="date"
+              min={todayStr}
+              value={date}
+              onChange={(e: any) => setDate(e.target.value)}
+            />
+            <span className="reserve-label">Time</span>
+            {chips(r.times, time, setTime)}
+            <span className="reserve-label">Party size</span>
+            {chips(booking.shapes, party, setParty)}
+            <span className="reserve-label">Seating</span>
+            {chips(r.seating, seating, setSeating)}
+            <span className="reserve-label">Occasion</span>
+            {chips(r.occasions, occasion, setOccasion)}
+          </div>
+        </Panel>
+        <Panel
+          title="Your details"
+          text="So the restaurant can confirm your table and reach you."
+        >
+          <div className="details">
+            <input
+              value={name}
+              onChange={(e: any) => setName(e.target.value)}
+              placeholder="Your name"
+              autoComplete="name"
+            />
+            <input
+              value={phone}
+              onChange={(e: any) => setPhone(e.target.value)}
+              placeholder="WhatsApp number, with country code"
+              autoComplete="tel"
+            />
+            <textarea
+              value={notes}
+              onChange={(e: any) => setNotes(e.target.value)}
+              placeholder="Special requests: window seat, a cake, allergies, anything we should know"
+              rows={3}
+            />
+          </div>
+        </Panel>
+        {error && (
+          <div className="form-error" role="alert">
+            {error}
+          </div>
+        )}
+        <div className="wizard-actions">
+          <span />
+          {ready ? (
+            <a
+              className="btn whatsapp"
+              href={whatsappUrl(message)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle /> Send reservation to {client.ownerName}
+            </a>
+          ) : (
+            <button type="button" className="btn whatsapp" onClick={attempt}>
+              <MessageCircle /> Prepare reservation request
+            </button>
+          )}
+        </div>
+      </section>
+      <aside
+        className="booking-summary"
+        aria-label="Reservation summary"
+        aria-live="polite"
+      >
+        <span className="section-label">YOUR RESERVATION</span>
+        <img src={r.image} alt="The dining room" onError={imgError} />
+        <h2>Table reservation</h2>
+        <span className="summary-status">
+          <i /> Reservation request · Not confirmed yet
+        </span>
+        <dl>
+          <div>
+            <dt>Date</dt>
+            <dd>{dateLabel}</dd>
+          </div>
+          <div>
+            <dt>Time</dt>
+            <dd>{time || "Not chosen yet"}</dd>
+          </div>
+          <div>
+            <dt>Party size</dt>
+            <dd>{party}</dd>
+          </div>
+          <div>
+            <dt>Seating</dt>
+            <dd>{seating}</dd>
+          </div>
+          <div>
+            <dt>Occasion</dt>
+            <dd>{occasion}</dd>
+          </div>
+          {name.trim() && (
+            <div>
+              <dt>Name</dt>
+              <dd>{name}</dd>
+            </div>
+          )}
+        </dl>
+        <small className="summary-disclaimer">
+          Sending this form opens WhatsApp with your reservation request. Your
+          table is confirmed only after {client.ownerName} replies.
+        </small>
+      </aside>
+    </div>
+  );
+}
 function Book() {
   const [params] = useSearchParams();
   const requestedService = params.get("service");
+  const showReserve =
+    params.get("view") === "reservations" && !!booking.reservations;
   const initialService = services.some((item) => item.name === requestedService)
     ? requestedService!
     : booking.defaultService;
@@ -575,6 +753,23 @@ function Book() {
       </div>
       <section className="book-section">
         <div className="booking-shell">
+          {booking.reservations && (
+            <div className="book-tabs" role="tablist" aria-label="Booking type">
+              <Link to="/book" className={!showReserve ? "active" : ""}>
+                Book a service
+              </Link>
+              <Link
+                to="/book?view=reservations"
+                className={showReserve ? "active" : ""}
+              >
+                Reserve a table
+              </Link>
+            </div>
+          )}
+          {showReserve ? (
+            <ReserveForm />
+          ) : (
+            <>
           <div className="progress-head" aria-label={`Booking progress, step ${step + 1} of 6`}>
             <div>
               <span>{steps[step]}</span>
@@ -721,6 +916,8 @@ function Book() {
               <small className="summary-disclaimer">Submitting this form sends a {booking.requestNoun} request. Your booking is confirmed only after {client.ownerName} replies.</small>
             </aside>
           </div>
+            </>
+          )}
         </div>
       </section>
     </>
@@ -1067,7 +1264,7 @@ function Header() {
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/book">Booking</NavLink>
           {client.industry === "chef" && (
-            <NavLink to="/book?service=Reservations">Reservations</NavLink>
+            <NavLink to="/book?view=reservations">Reservations</NavLink>
           )}
           <NavLink to="/store">Store</NavLink>
         </nav>
@@ -1090,7 +1287,7 @@ function Header() {
         <NavLink to="/services">Services</NavLink>
         <NavLink to="/book">Booking</NavLink>
           {client.industry === "chef" && (
-            <NavLink to="/book?service=Reservations">Reservations</NavLink>
+            <NavLink to="/book?view=reservations">Reservations</NavLink>
           )}
         <NavLink to="/store">Store</NavLink>
         <NavLink to="/cart">Bag ({bagCount})</NavLink>

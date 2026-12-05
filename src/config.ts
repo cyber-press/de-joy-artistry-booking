@@ -56,6 +56,12 @@ export type SpinPreset = {
   summaryStatus: string;
   footerBlurb: string;
   finishStyle: "swatches" | "chips";
+  reservations?: {
+    image: string;
+    times: string[];
+    seating: string[];
+    occasions: string[];
+  };
   footerCta: { label: string; heading: string; button: string };
   requestNoun: string;
   referenceLine: string;
@@ -134,7 +140,6 @@ const chefPreset: SpinPreset = {
     { name: "Tasting Experience", description: "A multi-course chef's tasting at home", image: img("photo-1432139555190-58524dae6a55") },
     { name: "Cooking Class", description: "Hands-on lessons in your kitchen", image: img("photo-1556910103-1c02745aae4d") },
     { name: "Family Plan", description: "Recurring family meals, handled weekly", image: img("photo-1546069901-ba9599a7e63c") },
-    { name: "Reservations", description: "Book a table for lunch or dinner service", image: img("photo-1552566626-52f8b828add9") },
   ],
   shapes: ["2 guests", "4 guests", "6 guests", "8 guests", "10 guests", "10+ guests"],
   lengths: ["At your home", "Chef's table", "Drop-off only", "Full service"],
@@ -157,6 +162,12 @@ const chefPreset: SpinPreset = {
   showShapeVisuals: false,
   summaryStatus: "Booking draft",
   finishStyle: "chips",
+  reservations: {
+    image: img("photo-1552566626-52f8b828add9"),
+    times: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"],
+    seating: ["No preference", "Indoor", "Outdoor", "Chef's counter", "Private room"],
+    occasions: ["Just dinner", "Birthday", "Anniversary", "Date night", "Business meal", "Family gathering"],
+  },
   footerBlurb: "Private chef experiences shaped around your table, your people, and the food you love.",
   footerCta: { label: "PERSONAL COOKING, THOUGHTFULLY PREPARED", heading: "Your next gathering starts here.", button: "Build your booking" },
   requestNoun: "booking",
