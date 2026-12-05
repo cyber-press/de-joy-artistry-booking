@@ -748,7 +748,7 @@ function Book() {
     <>
       <PageIntro
         label="BOOKING ENQUIRY"
-        title={showReserve ? "Reserve your table" : "Build your booking"}
+        title={showReserve ? "Reservations" : "Build your booking"}
         text={
           showReserve
             ? `Pick a date, a time and your party size, and ${client.ownerName} confirms your table personally. No payment is taken for a reservation.`
