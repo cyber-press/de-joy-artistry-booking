@@ -10,8 +10,6 @@ services:
     dockerContext: .
     autoDeployTrigger: commit
     healthCheckPath: /api/health
-    domains:
-      - dejoyartistry.com
     envVars:
       - key: NODE_ENV
         value: production
