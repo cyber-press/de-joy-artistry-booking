@@ -170,7 +170,7 @@ const chefPreset: SpinPreset = {
     dinner: ["5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"],
     party: ["1 guest", "2 guests", "3 guests", "4 guests", "5 guests", "6 guests", "7 guests", "8 guests", "9 guests", "10 guests", "10+ guests"],
     seating: ["No preference", "Indoor", "Outdoor", "Chef's counter", "Private room"],
-    occasions: ["Just dinner", "Birthday", "Anniversary", "Date night", "Business meal", "Family gathering"],
+    occasions: ["Just a meal", "Birthday", "Anniversary", "Date night", "Business meal", "Family gathering"],
   },
   footerBlurb: "Private chef experiences shaped around your table, your people, and the food you love.",
   footerCta: { label: "PERSONAL COOKING, THOUGHTFULLY PREPARED", heading: "Your next gathering starts here.", button: "Build your booking" },
