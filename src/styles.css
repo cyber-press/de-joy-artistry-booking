@@ -1674,3 +1674,23 @@ aside h2 {
   padding-top: 2.25rem;
   border-top: 1px solid var(--line);
 }
+
+/* Time slots: one clean row of equal-width buttons (wraps again on small screens). */
+.chip-row.time-row {
+  flex-wrap: nowrap;
+}
+.chip-row.time-row button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 0.25rem;
+  padding-left: 0.25rem;
+  font-size: 0.82rem;
+}
+@media (max-width: 48rem) {
+  .chip-row.time-row {
+    flex-wrap: wrap;
+  }
+  .chip-row.time-row button {
+    flex: 0 0 auto;
+  }
+}
