@@ -461,7 +461,7 @@ function ReserveForm() {
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const [date, setDate] = useState(""),
     [time, setTime] = useState(""),
-    [party, setParty] = useState(booking.shapes[1] ?? booking.shapes[0]),
+    [party, setParty] = useState(r.party[1] ?? r.party[0]),
     [seating, setSeating] = useState(r.seating[0]),
     [occasion, setOccasion] = useState(r.occasions[0]),
     [name, setName] = useState(""),
@@ -526,10 +526,12 @@ function ReserveForm() {
               value={date}
               onChange={(e: any) => setDate(e.target.value)}
             />
-            <span className="reserve-label">Time</span>
-            {chips(r.times, time, setTime)}
+            <span className="reserve-label">Lunch</span>
+            {chips(r.lunch, time, setTime)}
+            <span className="reserve-label">Dinner</span>
+            {chips(r.dinner, time, setTime)}
             <span className="reserve-label">Party size</span>
-            {chips(booking.shapes, party, setParty)}
+            {chips(r.party, party, setParty)}
             <span className="reserve-label">Seating</span>
             {chips(r.seating, seating, setSeating)}
             <span className="reserve-label">Occasion</span>

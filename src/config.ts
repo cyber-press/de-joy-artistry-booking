@@ -58,7 +58,9 @@ export type SpinPreset = {
   finishStyle: "swatches" | "chips";
   reservations?: {
     image: string;
-    times: string[];
+    lunch: string[];
+    dinner: string[];
+    party: string[];
     seating: string[];
     occasions: string[];
   };
@@ -164,7 +166,9 @@ const chefPreset: SpinPreset = {
   finishStyle: "chips",
   reservations: {
     image: img("photo-1552566626-52f8b828add9"),
-    times: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"],
+    lunch: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM"],
+    dinner: ["5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM"],
+    party: ["1 guest", "2 guests", "3 guests", "4 guests", "5 guests", "6 guests", "7 guests", "8 guests", "9 guests", "10 guests", "10+ guests"],
     seating: ["No preference", "Indoor", "Outdoor", "Chef's counter", "Private room"],
     occasions: ["Just dinner", "Birthday", "Anniversary", "Date night", "Business meal", "Family gathering"],
   },
