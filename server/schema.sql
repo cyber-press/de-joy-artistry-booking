@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 
 INSERT INTO store_settings (key, value) VALUES
-  ('store', '{"name":"DE_JOY ARTISTRY Store","currency":"NGN","announcement":"Shop nail essentials and custom sets.","offlineInstructions":"After placing your order, contact Joy on WhatsApp to receive payment and fulfillment instructions."}'::jsonb),
+  ('store', '{"name":"AMAKA''S KITCHEN Store","currency":"NGN","announcement":"Meal plans, private dinners and catering, made fresh to order.","offlineInstructions":"After placing your order, contact Amaka on WhatsApp to receive payment and fulfillment instructions."}'::jsonb),
   ('contact', '{"whatsapp":"2347087777511","email":""}'::jsonb),
   ('payments', '{"activeProvider":"paystack","paystackEnabled":true,"flutterwaveEnabled":true,"manualEnabled":true,"mode":"test","manualLabel":"Bank transfer","bankName":"","accountName":"","accountNumber":"","instructions":"Payment instructions will be confirmed after checkout."}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
@@ -117,13 +117,13 @@ ON CONFLICT (key) DO NOTHING;
 -- Seed the booking portfolio as editable starter products with placeholder pricing.
 WITH booking_products(id,title,slug,description,category,price_minor) AS (
   VALUES
-    ('10000000-0000-4000-8000-000000000001'::uuid,'Barely Blush Almond','barely-blush-almond','A refined blush nude almond manicure with an immaculate glossy finish.','Nude & neutral',1500000),
-    ('10000000-0000-4000-8000-000000000002'::uuid,'Rose Quartz Glow','rose-quartz-glow','A soft translucent pink manicure inspired by polished rose quartz.','Pink edit',1800000),
-    ('10000000-0000-4000-8000-000000000003'::uuid,'Modern French Muse','modern-french-muse','A clean contemporary French manicure with precise statement tips.','French tips',2000000),
-    ('10000000-0000-4000-8000-000000000004'::uuid,'Sculpted Mocha Luxe','sculpted-mocha-luxe','A sculpted editorial set in warm mocha and neutral tones.','Sculpted sets',2500000),
-    ('10000000-0000-4000-8000-000000000005'::uuid,'Everyday Nude Gloss','everyday-nude-gloss','A versatile glossy nude set designed for effortless everyday wear.','Nude & neutral',1400000),
-    ('10000000-0000-4000-8000-000000000006'::uuid,'After Dark Statement','after-dark-statement','A confident statement manicure created for evenings and special moments.','Statement nails',2200000),
-    ('10000000-0000-4000-8000-000000000007'::uuid,'Bridal Pearl Signature','bridal-pearl-signature','An elegant pearl-toned signature set for bridal and luxury occasions.','Occasion nails',2800000)
+    ('10000000-0000-4000-8000-000000000001'::uuid,'Meal Prep Week Plan','meal-prep-week-plan','Five days of lunches and dinners, planned around your goals, cooked fresh and packed for the week.','Meal plans',8500000),
+    ('10000000-0000-4000-8000-000000000002'::uuid,'Private Dinner for Two','private-dinner-for-two','A private chef cooks a three-course dinner in your home, serves it, and leaves your kitchen spotless.','Experiences',12000000),
+    ('10000000-0000-4000-8000-000000000003'::uuid,'Egusi & Pounded Yam Set','egusi-pounded-yam-set','Rich egusi soup with assorted meats and stockfish, served with soft pounded yam.','Trays & platters',3800000),
+    ('10000000-0000-4000-8000-000000000004'::uuid,'Signature Grill Platter','signature-grill-platter','Skewers, wings, grilled vegetables and house sauces, built for sharing.','Trays & platters',6000000),
+    ('10000000-0000-4000-8000-000000000005'::uuid,'Celebration Buffet Tray','celebration-buffet-tray','A generous buffet selection for parties, weddings and gatherings.','Trays & platters',7500000),
+    ('10000000-0000-4000-8000-000000000006'::uuid,'Dessert Box','dessert-box','Brownies, sundaes and sweet finishes, boxed for six people.','Desserts',2800000),
+    ('10000000-0000-4000-8000-000000000007'::uuid,'Cooking Class Voucher','cooking-class-voucher','A hands-on private cooking lesson in your own kitchen, for one or two people.','Experiences',5000000)
 )
 INSERT INTO products (id,title,slug,description,price_minor,inventory,status,category,featured)
 SELECT id,title,slug,description,price_minor,12,'active',category,false FROM booking_products
@@ -131,13 +131,13 @@ ON CONFLICT DO NOTHING;
 
 WITH booking_images(id,product_id,url,alt_text) AS (
   VALUES
-    ('20000000-0000-4000-8000-000000000001'::uuid,'10000000-0000-4000-8000-000000000001'::uuid,'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=88','Barely Blush Almond nail set'),
-    ('20000000-0000-4000-8000-000000000002'::uuid,'10000000-0000-4000-8000-000000000002'::uuid,'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1000&q=84','Rose Quartz Glow nail set'),
-    ('20000000-0000-4000-8000-000000000003'::uuid,'10000000-0000-4000-8000-000000000003'::uuid,'https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=1000&q=84','Modern French Muse nail set'),
-    ('20000000-0000-4000-8000-000000000004'::uuid,'10000000-0000-4000-8000-000000000004'::uuid,'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=84','Sculpted Mocha Luxe nail set'),
-    ('20000000-0000-4000-8000-000000000005'::uuid,'10000000-0000-4000-8000-000000000005'::uuid,'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=84','Everyday Nude Gloss nail set'),
-    ('20000000-0000-4000-8000-000000000006'::uuid,'10000000-0000-4000-8000-000000000006'::uuid,'https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=1000&q=84','After Dark Statement nail set'),
-    ('20000000-0000-4000-8000-000000000007'::uuid,'10000000-0000-4000-8000-000000000007'::uuid,'https://images.pexels.com/photos/16363470/pexels-photo-16363470.jpeg?auto=compress&cs=tinysrgb&w=1600','Bridal Pearl Signature nail set')
+    ('20000000-0000-4000-8000-000000000001'::uuid,'10000000-0000-4000-8000-000000000001'::uuid,'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=84','Meal prep week plan'),
+    ('20000000-0000-4000-8000-000000000002'::uuid,'10000000-0000-4000-8000-000000000002'::uuid,'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=84','Private dinner for two'),
+    ('20000000-0000-4000-8000-000000000003'::uuid,'10000000-0000-4000-8000-000000000003'::uuid,'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=1200&q=84','Egusi and pounded yam set'),
+    ('20000000-0000-4000-8000-000000000004'::uuid,'10000000-0000-4000-8000-000000000004'::uuid,'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=84','Signature grill platter'),
+    ('20000000-0000-4000-8000-000000000005'::uuid,'10000000-0000-4000-8000-000000000005'::uuid,'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=84','Celebration buffet tray'),
+    ('20000000-0000-4000-8000-000000000006'::uuid,'10000000-0000-4000-8000-000000000006'::uuid,'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1200&q=84','Dessert box'),
+    ('20000000-0000-4000-8000-000000000007'::uuid,'10000000-0000-4000-8000-000000000007'::uuid,'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=84','Cooking class voucher')
 )
 INSERT INTO product_images (id,product_id,url,alt_text,position)
 SELECT i.id,i.product_id,i.url,i.alt_text,0 FROM booking_images i

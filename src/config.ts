@@ -12,13 +12,13 @@ export type Choice = { name: string; description: string; image: string };
 export const client = {
   // Pick the industry preset: "nails" (beauty / nail tech) or "chef"
   // (private chef, meal prep, catering). Everything below follows from it.
-  industry: "nails" as Industry,
+  industry: "chef" as Industry,
 
-  brandName: "DE_JOY ARTISTRY",
-  brandShort: "DE_JOY",
-  brandSuffix: "ARTISTRY",
-  ownerName: "Joy",
-  businessType: "Luxury Nail Studio",
+  brandName: "AMAKA'S KITCHEN",
+  brandShort: "AMAKA'S",
+  brandSuffix: "KITCHEN",
+  ownerName: "Amaka",
+  businessType: "Private Chef & Catering",
   city: "Abuja",
   country: "Nigeria",
 
@@ -29,12 +29,12 @@ export const client = {
   // Brand palette. Applied to the site at startup; the same values are the
   // defaults in src/styles.css (:root) so the first paint matches.
   theme: {
-    brand: "#963f61",
-    brandDeep: "#32131f",
-    brandSoft: "#dda5b9",
-    ink: "#2b2523",
-    bg: "#faf6f0",
-    bgSoft: "#f8f1e9",
+    brand: "#9a3b26",
+    brandDeep: "#33150d",
+    brandSoft: "#e0a387",
+    ink: "#2b211c",
+    bg: "#faf5ef",
+    bgSoft: "#f6ead9",
   },
 };
 

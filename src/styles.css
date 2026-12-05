@@ -1,10 +1,10 @@
 :root {
-  --brand: #963f61;
-  --brand-deep: #32131f;
-  --brand-soft: #dda5b9;
-  --ink: #2b2523;
-  --bg: #faf6f0;
-  --bg-soft: #f8f1e9;
+  --brand: #9a3b26;
+  --brand-deep: #33150d;
+  --brand-soft: #e0a387;
+  --ink: #2b211c;
+  --bg: #faf5ef;
+  --bg-soft: #f6ead9;
 }
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Allura&display=swap");
 :root {

@@ -101,7 +101,7 @@ function RouteReset() {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     const titles: Record<string, string> = {
       "/": `${client.businessType} in ${client.city}`,
-      "/services": "Nail Services",
+      "/services": "Chef Services",
       "/book": "Book an Appointment",
       "/privacy": "Privacy Policy",
       "/terms": "Terms of Use",
@@ -148,28 +148,28 @@ function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">ABUJA'S BESPOKE NAIL EXPERIENCE</span>
+            <span className="eyebrow">ABUJA'S PRIVATE CHEF EXPERIENCE</span>
             <h1>
-              Confidence, crafted
+              Restaurant quality,
               <br />
-              <em>at your fingertips.</em>
+              <em>without leaving home.</em>
             </h1>
             <p>
-              From refined simplicity to bold self-expression, every {client.brandShort} set
-              is designed to reflect your style and elevate how you feel.
+              From weeknight dinners to full celebrations, every {client.brandShort} menu
+              is built around your table, your tastes, and the people you are feeding.
             </p>
             <div className="hero-actions">
               <Link className="btn primary" to="/book">
-                Book your signature set <ArrowRight />
+                Book your experience <ArrowRight />
               </Link>
               <Link className="text-link" to="/services">
-                Explore the artistry <ArrowRight />
+                Explore the menus <ArrowRight />
               </Link>
             </div>
             <div className="hero-trust">
               <span>
                 <ShieldCheck />
-                Health-first care
+                Fresh, quality ingredients
               </span>
               <span>
                 <MessageCircle />
@@ -179,8 +179,8 @@ function Home() {
           </div>
           <div className="hero-image">
             <img
-              src="https://images.pexels.com/photos/16363470/pexels-photo-16363470.jpeg?auto=compress&cs=tinysrgb&w=1600"
-              alt="Elegant glitter manicure styled against soft pink fabric"
+              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=84"
+              alt="A private chef dinner plate of steak and fries"
               loading="eager"
               fetchPriority="high"
               onError={imgError}
@@ -192,7 +192,7 @@ function Home() {
         <div className="container">
           <span>
             <Heart />
-            Personal artistry
+            Personal cooking
           </span>
           <span>
             <ShieldCheck />
@@ -204,25 +204,25 @@ function Home() {
           </span>
           <span>
             <Star />
-            Premium finish
+            Premium ingredients
           </span>
         </div>
       </section>
       <section className="intro">
         <div className="container intro-grid">
           <div>
-            <span className="section-label">THE STUDIO</span>
+            <span className="section-label">THE KITCHEN</span>
             <h2>
-              Your vision,
+              Your menu,
               <br />
-              <em>beautifully refined.</em>
+              <em>beautifully prepared.</em>
             </h2>
           </div>
           <div>
             <p>
-              From immaculate minimal finishes to detailed statement sets, every
-              appointment is approached with patience, precision, and a clear
-              understanding of the look you want to carry.
+              From weeknight family dinners to full celebrations, every
+              booking is approached with care, precision, and a clear
+              understanding of the food you love.
             </p>
             <Link className="text-link dark-link" to="/services">
               Discover our services <ArrowRight />
@@ -234,8 +234,8 @@ function Home() {
         <div className="container philosophy-grid">
           <div className="philosophy-image">
             <img
-              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=88"
-              alt="Elegant manicure detail"
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=84"
+              alt="Cooking together in a home kitchen"
               loading="lazy"
               onError={imgError}
             />
@@ -248,9 +248,9 @@ function Home() {
               Distinctive results.
             </h2>
             <p>
-              We pair a health-conscious approach with thoughtful structure,
-              balanced proportions, and a finish that complements your hands.
-              Your service, shape, length, colour, and design direction are
+              We pair fresh, quality ingredients with thoughtful planning,
+              balanced flavours, and presentation that suits your table.
+              Your package, guests, service style, menu, and dietary needs are
               considered together.
             </p>
             <ul>
@@ -259,11 +259,11 @@ function Home() {
               </li>
               <li>
                 <Check />
-                Design choices matched to your lifestyle
+                Menus matched to your tastes
               </li>
               <li>
                 <Check />
-                Direct communication with your nail artist
+                Direct communication with your chef
               </li>
             </ul>
           </div>
@@ -278,32 +278,32 @@ function Home() {
           />
           <div className="route-grid">
             <article>
-              <div className="route-media"><img src={services[2].image} alt="Sculpted nail extensions with a refined finish" loading="lazy" onError={imgError}/></div>
+              <div className="route-media"><img src={services[2].image} alt="A private dinner cooked at home" loading="lazy" onError={imgError}/></div>
               <div className="route-card-copy">
               <span className="route-number">01</span>
-              <span className="section-label">STRUCTURE</span>
-              <h2>Sculpted extensions &amp; refills</h2>
+              <span className="section-label">AT HOME</span>
+              <h2>Private dinners &amp; date nights</h2>
               <p>
-                Custom acrylic and gel enhancements designed around your
-                preferred length and everyday routine.
+                A chef in your kitchen, cooking a menu built around your
+                evening and your guests.
               </p>
-              <Link to="/book?service=Acrylic">
-                Build an extension appointment <ArrowRight />
+              <Link to="/book?service=Private Dinner">
+                Plan a private dinner <ArrowRight />
               </Link>
               </div>
             </article>
             <article>
-              <div className="route-media"><img src={services[3].image} alt="Glossy gel manicure and natural nail care" loading="lazy" onError={imgError}/></div>
+              <div className="route-media"><img src={services[3].image} alt="Weekly meal preparation" loading="lazy" onError={imgError}/></div>
               <div className="route-card-copy">
               <span className="route-number">02</span>
-              <span className="section-label">ESSENTIALS</span>
-              <h2>Gel &amp; natural nail care</h2>
+              <span className="section-label">EVERY WEEK</span>
+              <h2>Meal prep &amp; family plans</h2>
               <p>
-                Polished colour, careful grooming, and refined finishes for
-                hands and feet.
+                A week of meals planned, cooked, and packed, so eating well
+                takes no effort at all.
               </p>
-              <Link to="/book?service=Gel">
-                Build a gel appointment <ArrowRight />
+              <Link to="/book?service=Meal Prep Week">
+                Start a meal plan <ArrowRight />
               </Link>
               </div>
             </article>
@@ -325,15 +325,15 @@ function Home() {
               <span>01</span>
               <h3>Choose your foundation</h3>
               <p>
-                Select the service, shape, and length that best matches your
-                vision.
+                Select the package, guests, and style that best matches your
+                plans.
               </p>
             </article>
             <article>
               <span>02</span>
               <h3>Define your direction</h3>
               <p>
-                Add your design, colour, preferred date, and any helpful notes.
+                Add your menu, dietary needs, preferred date, and any helpful notes.
               </p>
             </article>
             <article>
@@ -387,7 +387,7 @@ function Services() {
       <PageIntro
         label="SERVICES & INSPIRATION"
         title="Choose your starting point"
-        text={`Select a service and explore a design direction. Your exact set and final price are confirmed personally with ${client.ownerName}.`}
+        text={`Select a package and explore a menu direction. Your final menu and price are confirmed personally with ${client.ownerName}.`}
       />
       <section className="page-section services-editorial" aria-labelledby="services-grid-heading">
         <div className="container services-container">
@@ -428,7 +428,7 @@ function Services() {
           <SectionHead
             label="INSPIRATION"
             title="Find your direction"
-            text={`Choose a look as your starting point, bring your own reference, or leave the creative direction to ${client.ownerName}.`}
+            text={`Choose a menu as your starting point, share dishes you love, or leave the creative direction to ${client.ownerName}.`}
           />
           <div className="gallery-grid">
             {designs.map((item) => (
@@ -447,7 +447,7 @@ function Services() {
           </div>
           <div className="center-action">
             <Link className="btn primary" to="/book">
-              Build your set <ArrowRight />
+              Build your booking <ArrowRight />
             </Link>
           </div>
         </div>
@@ -565,7 +565,7 @@ function Book() {
     <>
       <PageIntro
         label="BOOKING ENQUIRY"
-        title="Build your appointment"
+        title="Build your booking"
         text={`A guided six-step booking request designed for clarity. Your preferred date and final price are confirmed personally with ${client.ownerName}.`}
       />
       <div className="booking-assurance" aria-label="Booking assurances">
