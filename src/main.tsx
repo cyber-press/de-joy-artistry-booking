@@ -1066,6 +1066,9 @@ function Header() {
           <NavLink to="/">Home</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/book">Booking</NavLink>
+          {client.industry === "chef" && (
+            <NavLink to="/book?service=Reservations">Reservations</NavLink>
+          )}
           <NavLink to="/store">Store</NavLink>
         </nav>
         <div className="header-actions">
@@ -1086,6 +1089,9 @@ function Header() {
         <NavLink to="/">Home</NavLink>
         <NavLink to="/services">Services</NavLink>
         <NavLink to="/book">Booking</NavLink>
+          {client.industry === "chef" && (
+            <NavLink to="/book?service=Reservations">Reservations</NavLink>
+          )}
         <NavLink to="/store">Store</NavLink>
         <NavLink to="/cart">Bag ({bagCount})</NavLink>
       </nav>

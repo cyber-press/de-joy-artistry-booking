@@ -134,6 +134,7 @@ const chefPreset: SpinPreset = {
     { name: "Tasting Experience", description: "A multi-course chef's tasting at home", image: img("photo-1432139555190-58524dae6a55") },
     { name: "Cooking Class", description: "Hands-on lessons in your kitchen", image: img("photo-1556910103-1c02745aae4d") },
     { name: "Family Plan", description: "Recurring family meals, handled weekly", image: img("photo-1546069901-ba9599a7e63c") },
+    { name: "Reservations", description: "Book a table for lunch or dinner service", image: img("photo-1552566626-52f8b828add9") },
   ],
   shapes: ["2 guests", "4 guests", "6 guests", "8 guests", "10 guests", "10+ guests"],
   lengths: ["At your home", "Chef's table", "Drop-off only", "Full service"],
