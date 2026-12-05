@@ -478,6 +478,9 @@ function ReserveForm() {
     : "Not chosen yet";
   const phoneOk = /^\+?[0-9 ()-]{10,20}$/.test(phone.trim());
   const ready = !!(date && time && name.trim() && phoneOk);
+  useEffect(() => {
+    setError("");
+  }, [date, time, party, seating, occasion, name, phone, notes]);
   const message = `Hello ${client.ownerName}, I would like to make a reservation at ${client.brandName}.\n\nRESERVATION\nDate: ${dateLabel}\nTime: ${time || "Not chosen yet"}\nParty size: ${party}\nSeating: ${seating}\nOccasion: ${occasion}\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nSpecial requests: ${notes || "None"}\n\nPlease confirm if this table is available.`;
   const attempt = () => {
     if (!date) return setError("Choose the date for your reservation.");
@@ -745,8 +748,12 @@ function Book() {
     <>
       <PageIntro
         label="BOOKING ENQUIRY"
-        title="Build your appointment"
-        text={`A guided six-step booking request designed for clarity. Your preferred date and final price are confirmed personally with ${client.ownerName}.`}
+        title={showReserve ? "Reserve your table" : "Build your appointment"}
+        text={
+          showReserve
+            ? `Pick a date, a time and your party size, and ${client.ownerName} confirms your table personally. No payment is taken for a reservation.`
+            : `A guided six-step booking request designed for clarity. Your preferred date and final price are confirmed personally with ${client.ownerName}.`
+        }
       />
       <div className="booking-assurance" aria-label="Booking assurances">
         <span><Clock3 /> About 3 minutes</span>
@@ -768,10 +775,12 @@ function Book() {
               </Link>
             </div>
           )}
-          {showReserve ? (
-            <ReserveForm />
-          ) : (
-            <>
+          {booking.reservations && (
+            <div className={showReserve ? "" : "hidden"}>
+              <ReserveForm />
+            </div>
+          )}
+          <div className={showReserve ? "hidden" : ""}>
           <div className="progress-head" aria-label={`Booking progress, step ${step + 1} of 6`}>
             <div>
               <span>{steps[step]}</span>
@@ -918,8 +927,7 @@ function Book() {
               <small className="summary-disclaimer">Submitting this form sends a {booking.requestNoun} request. Your booking is confirmed only after {client.ownerName} replies.</small>
             </aside>
           </div>
-            </>
-          )}
+          </div>
         </div>
       </section>
     </>
@@ -1248,8 +1256,12 @@ function Header() {
   const { lines } = useCart();
   const bagCount = lines.reduce((total, line) => total + line.quantity, 0);
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  const location = useLocation();
+  const { pathname } = location;
+  const onReserve =
+    pathname === "/book" &&
+    new URLSearchParams(location.search).get("view") === "reservations";
+  useEffect(() => setOpen(false), [pathname, location.search]);
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     return () => document.body.classList.remove("menu-open");
@@ -1264,9 +1276,9 @@ function Header() {
         <nav aria-label="Primary navigation">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/services">Services</NavLink>
-          <NavLink to="/book">Booking</NavLink>
+          <NavLink to="/book" className={({ isActive }) => (isActive && !onReserve ? "active" : "")}>Booking</NavLink>
           {client.industry === "chef" && (
-            <NavLink to="/book?view=reservations">Reservations</NavLink>
+            <NavLink to="/book?view=reservations" className={() => (onReserve ? "active" : "")}>Reservations</NavLink>
           )}
           <NavLink to="/store">Store</NavLink>
         </nav>
@@ -1287,9 +1299,9 @@ function Header() {
       >
         <NavLink to="/">Home</NavLink>
         <NavLink to="/services">Services</NavLink>
-        <NavLink to="/book">Booking</NavLink>
+        <NavLink to="/book" className={({ isActive }) => (isActive && !onReserve ? "active" : "")}>Booking</NavLink>
           {client.industry === "chef" && (
-            <NavLink to="/book?view=reservations">Reservations</NavLink>
+            <NavLink to="/book?view=reservations" className={() => (onReserve ? "active" : "")}>Reservations</NavLink>
           )}
         <NavLink to="/store">Store</NavLink>
         <NavLink to="/cart">Bag ({bagCount})</NavLink>
