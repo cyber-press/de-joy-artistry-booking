@@ -589,7 +589,7 @@ function Book() {
   };
   const summary = useMemo(
     () =>
-      `Hello Joy AD! I would like to request an appointment with DE_JOY ARTISTRY.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date}\n\nMY SELECTION\nService: ${service}\nShape: ${shape}\nLength: ${length}\nDesign: ${design}\nColour: ${customColour || colour}\n\nIMAGE REFERENCES\nSelected design (${design}):\n${selectedDesign.image}\n\nSelected service (${service}):\n${selected.image}\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
+      `Hello Joy, I would like to request an appointment with DE_JOY ARTISTRY.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date}\n\nMY SELECTION\nService: ${service}\nShape: ${shape}\nLength: ${length}\nDesign: ${design}\nColour: ${customColour || colour}\n\nI can share reference photos of the design here in this chat.\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
     [
       name,
       phone,
@@ -1280,7 +1280,7 @@ function Footer() {
             <b>DE_JOY</b><span>ARTISTRY</span>
           </Link>
           <p>Bespoke nail artistry shaped around your style, your moment, and the confidence you want to carry.</p>
-          <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with Joy on WhatsApp</a>
+          <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with Joy on WhatsApp · +234 708 777 7511</a>
         </div>
         <nav className="footer-column" aria-label="Explore">
           <b>Explore</b><Link to="/">Home</Link><Link to="/services">Services</Link><Link to="/book">Booking</Link><Link to="/store">Store</Link>
