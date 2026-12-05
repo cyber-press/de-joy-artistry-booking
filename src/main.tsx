@@ -435,7 +435,7 @@ function Services() {
               <figure key={item.name}>
                 <img
                   src={item.image}
-                  alt={`${item.name} nail design`}
+                  alt={item.name}
                   onError={imgError}
                 />
                 <figcaption>
@@ -822,23 +822,40 @@ function BookingStep(p: any) {
         </div>
         <div className="colour">
           <label htmlFor="custom-colour">{booking.finishTitle}</label>
-          <div>
-            {swatches.map((item, index) => (
-              <button
-                type="button"
-                className={
-                  d.colour === item && !d.customColour ? "selected" : ""
-                }
-                aria-label={item}
-                aria-pressed={d.colour === item && !d.customColour}
-                style={{ background: swatchHex[index] }}
-                onClick={() => {
-                  p.setColour(item);
-                  p.setCustomColour("");
-                }}
-                key={item}
-              />
-            ))}
+          <div className={booking.finishStyle === "chips" ? "chips" : undefined}>
+            {swatches.map((item, index) =>
+              booking.finishStyle === "chips" ? (
+                <button
+                  type="button"
+                  className={
+                    d.colour === item && !d.customColour ? "selected" : ""
+                  }
+                  aria-pressed={d.colour === item && !d.customColour}
+                  onClick={() => {
+                    p.setColour(item);
+                    p.setCustomColour("");
+                  }}
+                  key={item}
+                >
+                  {item}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={
+                    d.colour === item && !d.customColour ? "selected" : ""
+                  }
+                  aria-label={item}
+                  aria-pressed={d.colour === item && !d.customColour}
+                  style={{ background: swatchHex[index] }}
+                  onClick={() => {
+                    p.setColour(item);
+                    p.setCustomColour("");
+                  }}
+                  key={item}
+                />
+              ),
+            )}
           </div>
           <input
             id="custom-colour"
@@ -1144,7 +1161,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <h2>Client responsibility</h2>
             <p>
               Please provide accurate contact and booking information and
-              disclose any relevant nail conditions or sensitivities before
+              disclose any relevant conditions, allergies or sensitivities before
               service. Do not rely on this website for medical advice.
             </p>
             <h2>Website use</h2>
@@ -1181,7 +1198,7 @@ function Footer() {
           <b>Explore</b><Link to="/">Home</Link><Link to="/services">Services</Link><Link to="/book">Booking</Link><Link to="/store">Store</Link>
         </nav>
         <nav className="footer-column" aria-label="Shop collections">
-          <b>Shop</b><Link to="/collections/all">Shop all</Link><Link to="/collections/nail-care">Nail care</Link><Link to="/collections/press-ons">Press-ons</Link><Link to="/track-order">Track order</Link>
+          <b>Shop</b><Link to="/collections/all">Shop all</Link>{booking.storeNav.map((item) => (<Link to={`/collections/${item.handle}`} key={item.handle}>{item.label}</Link>))}<Link to="/track-order">Track order</Link>
         </nav>
         <nav className="footer-column" aria-label="Client care">
           <b>Client care</b><Link to="/shop/shipping">Shipping</Link><Link to="/shop/returns">Returns</Link><Link to="/shop/faq">FAQs</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link>

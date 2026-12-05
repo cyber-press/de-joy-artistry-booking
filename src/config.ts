@@ -55,6 +55,7 @@ export type SpinPreset = {
   showShapeVisuals: boolean;
   summaryStatus: string;
   footerBlurb: string;
+  finishStyle: "swatches" | "chips";
   footerCta: { label: string; heading: string; button: string };
   requestNoun: string;
   referenceLine: string;
@@ -102,6 +103,7 @@ const nailsPreset: SpinPreset = {
   defaults: { shape: "Almond", length: "Medium", design: "Cat-eye", colour: "Burgundy" },
   showShapeVisuals: true,
   summaryStatus: "Appointment draft",
+  finishStyle: "swatches",
   footerBlurb: "Bespoke nail artistry shaped around your style, your moment, and the confidence you want to carry.",
   footerCta: { label: "PERSONAL ARTISTRY, THOUGHTFULLY CREATED", heading: "Your next signature set starts here.", button: "Build your appointment" },
   requestNoun: "appointment",
@@ -153,6 +155,7 @@ const chefPreset: SpinPreset = {
   defaults: { shape: "4 guests", length: "At your home", design: "West African Classics", colour: "No restrictions" },
   showShapeVisuals: false,
   summaryStatus: "Booking draft",
+  finishStyle: "chips",
   footerBlurb: "Private chef experiences shaped around your table, your people, and the food you love.",
   footerCta: { label: "PERSONAL COOKING, THOUGHTFULLY PREPARED", heading: "Your next gathering starts here.", button: "Build your booking" },
   requestNoun: "booking",

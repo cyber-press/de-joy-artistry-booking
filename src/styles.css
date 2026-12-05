@@ -1506,3 +1506,23 @@ aside h2 {
 @media(min-width:48rem){.progress-head{padding:1.2rem 1.75rem}.progress-head nav{display:grid;grid-template-columns:repeat(6,1fr)}.progress-head nav button{justify-content:center;border-radius:.4rem;transition:background .2s,color .2s}.progress-head nav button:hover{background:#f6ece8}.wizard-main{min-height:34rem}.wizard-layout aside{max-width:20rem}.booking-summary{padding:1.6rem}}
 @media(max-width:47.99rem){.book-section{padding-top:1rem}.booking-shell{border-radius:.85rem}.booking-assurance{margin-top:-.75rem}.wizard-main{padding:1.35rem}.panel>header h2{font-size:2.25rem}.option-grid button{min-height:5.1rem}.booking-summary{border-top:1px solid #d8c9c2}.wizard-actions{position:sticky;bottom:0;z-index:8;margin-inline:-1.35rem;padding:1rem 1.35rem calc(1rem + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(14px)}}
 @media(prefers-reduced-motion:reduce){.option-grid button,.design-grid button,.wizard-actions .primary,.progress-head nav button{transition:none!important;transform:none!important}}
+
+/* Labeled-chip variant of the finish picker (chef dietary choices). */
+.colour > div.chips button {
+  width: auto;
+  height: auto;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.colour > div.chips button.selected {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}

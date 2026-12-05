@@ -556,7 +556,7 @@ function AdminProducts() {
               <h2>Product organization</h2>
               <label>
                 Category
-                <input name="category" list="product-categories" defaultValue={edit.category} placeholder="e.g. Press-ons" />
+                <input name="category" list="product-categories" defaultValue={edit.category} placeholder="e.g. Bestsellers" />
                 <datalist id="product-categories">{categories.map((category) => <option key={category} value={category} />)}</datalist>
               </label>
               <label>
