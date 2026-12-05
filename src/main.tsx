@@ -459,8 +459,8 @@ function ReserveForm() {
   const r = booking.reservations!;
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const [date, setDate] = useState(""),
-    [time, setTime] = useState(""),
+  const [date, setDate] = useState(todayStr),
+    [time, setTime] = useState("7:00 PM"),
     [party, setParty] = useState(r.party[1] ?? r.party[0]),
     [seating, setSeating] = useState(r.seating[0]),
     [occasion, setOccasion] = useState(r.occasions[0]),
@@ -514,27 +514,52 @@ function ReserveForm() {
   return (
     <div className="wizard-layout">
       <section className="wizard-main">
+        <div className="reserve-hero">
+          <img src={r.image} alt="" onError={imgError} />
+          <div>
+            <span>{client.brandName}</span>
+            <b>Reservations · {client.city}</b>
+          </div>
+        </div>
         <Panel
           title="Reserve a table"
           text={`Pick a date, a time and your party size. ${client.ownerName} confirms every reservation personally.`}
         >
           <div className="reserve-fields">
-            <label className="reserve-label" htmlFor="res-date">
-              Date
-            </label>
-            <input
-              id="res-date"
-              type="date"
-              min={todayStr}
-              value={date}
-              onChange={(e: any) => setDate(e.target.value)}
-            />
+            <div className="reserve-top">
+              <div>
+                <label className="reserve-label" htmlFor="res-date">
+                  Date
+                </label>
+                <input
+                  id="res-date"
+                  type="date"
+                  min={todayStr}
+                  value={date}
+                  onChange={(e: any) => setDate(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="reserve-label" htmlFor="res-party">
+                  Party size
+                </label>
+                <select
+                  id="res-party"
+                  value={party}
+                  onChange={(e: any) => setParty(e.target.value)}
+                >
+                  {r.party.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
             <span className="reserve-label">Lunch</span>
             {chips(r.lunch, time, setTime)}
             <span className="reserve-label">Dinner</span>
             {chips(r.dinner, time, setTime)}
-            <span className="reserve-label">Party size</span>
-            {chips(r.party, party, setParty)}
             <span className="reserve-label">Seating</span>
             {chips(r.seating, seating, setSeating)}
             <span className="reserve-label">Occasion</span>
@@ -588,6 +613,10 @@ function ReserveForm() {
             </button>
           )}
         </div>
+        <p className="reserve-trust">
+          No payment is taken for a reservation. If you need to cancel or move
+          your table, please give at least 24 hours notice.
+        </p>
       </section>
       <aside
         className="booking-summary"
