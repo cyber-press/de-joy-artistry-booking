@@ -42,6 +42,11 @@ is taken for bookings; the owner confirms personally. That is the product.
    workspace where possible):
    - PostgreSQL database (free tier expires after 30 days; use a paid
      instance for anything a client depends on).
+   - One free Render database per workspace: if the workspace already has
+     one, use a free Neon project instead (sign in with GitHub, region US
+     East, direct connection string, and set `DATABASE_SSL=true` instead of
+     `false`). The chef demo runs this way and its Neon database has no
+     expiry.
    - Web service from the client's repo (Docker). Environment:
      `NODE_ENV=production`, `DATABASE_URL` (internal URL),
      `DATABASE_SSL=false`, `DATABASE_POOL_SIZE=10`,
@@ -81,8 +86,14 @@ shape and point `booking` at it. Nothing else changes.
   and have no persistent disk: photos uploaded in the admin do not survive
   restarts on the free plan. Paid instances fix both.
 - Free Render databases are deleted 30 days after creation.
+- Render allows only one free Postgres database per workspace; a second spin
+  uses Neon (free, no expiry shown).
 - Sit-down restaurant features are NOT in this template yet: table
   reservations with time slots and party size, menu modifiers, and delivery
   windows are separate add-on modules.
 - Bookings create no server-side record by design; the record is the
   WhatsApp conversation. Orders from the store are recorded in the admin.
+
+## Reservations (chef preset)
+
+The chef preset includes a `reservations` block in `src/config.ts` (dining-room image, time slots, seating, occasions). When present, the Book page gains a "Reserve a table" tab: a sub-page at `/book?view=reservations` with date, time-slot chips, party size, seating and occasion, ending in a WhatsApp reservation request the owner confirms personally. It is a request flow, not live table inventory: there is no seating chart or instant confirmation. The header's Reservations link (chef only) points at that tab.
