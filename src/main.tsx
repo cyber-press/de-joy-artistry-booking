@@ -787,7 +787,7 @@ function BookingStep(p: any) {
               aria-pressed={d.length === item}
               key={item}
             >
-              <span style={{ height: 38 + index * 18 }} />
+              {booking.showShapeVisuals && <span style={{ height: 38 + index * 18 }} />}
               <b>{item}</b>
               <small>
                 {booking.lengthHints[index]}
@@ -1043,7 +1043,7 @@ function Header() {
       <div className="header-inner">
         <Link className="logo" to="/" aria-label={`${client.brandName} home`}>
           <span className="logo-mark"><b>{client.brandShort}</b><i /></span>
-          <span>ARTISTRY</span>
+          <span>{client.brandSuffix}</span>
         </Link>
         <nav aria-label="Primary navigation">
           <NavLink to="/">Home</NavLink>
@@ -1164,17 +1164,17 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-cta">
         <div>
-          <span className="section-label">PERSONAL ARTISTRY, THOUGHTFULLY CREATED</span>
-          <h2>Your next signature set starts here.</h2>
+          <span className="section-label">{booking.footerCta.label}</span>
+          <h2>{booking.footerCta.heading}</h2>
         </div>
-        <Link className="btn footer-book" to="/book">Build your appointment <ArrowRight /></Link>
+        <Link className="btn footer-book" to="/book">{booking.footerCta.button} <ArrowRight /></Link>
       </div>
       <div className="footer-inner">
         <div className="footer-brand">
           <Link className="logo footer-logo" to="/" aria-label={`${client.brandName} home`}>
             <b>{client.brandShort}</b><span>{client.brandSuffix}</span>
           </Link>
-          <p>Bespoke nail artistry shaped around your style, your moment, and the confidence you want to carry.</p>
+          <p>{booking.footerBlurb}</p>
           <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with {client.ownerName} on WhatsApp · {client.whatsappDisplay}</a>
         </div>
         <nav className="footer-column" aria-label="Explore">
