@@ -29,8 +29,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import { Admin, CartPage, CheckoutPage, CollectionPage, OrderSuccess, ProductPage, SearchPage, ShopInfo, StoreHome, StoreProvider, TrackOrder, useCart } from "./store";
-
-type Choice = { name: string; description: string; image: string };
+import { client, booking } from "./config";
 type BookingData = {
   service: string;
   shape: string;
@@ -45,113 +44,16 @@ type BookingData = {
 };
 const fallback =
   "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=88";
-const services: Choice[] = [
-  {
-    name: "Manicure",
-    description: "Nail care, shaping and polish",
-    image: fallback,
-  },
-  {
-    name: "Pedicure",
-    description: "Restorative care for polished toes",
-    image:
-      "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1000&q=84",
-  },
-  {
-    name: "Acrylic",
-    description: "Custom sculpted extensions",
-    image:
-      "https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=1000&q=84",
-  },
-  {
-    name: "Gel",
-    description: "Glossy and long-lasting colour",
-    image:
-      "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=84",
-  },
-  {
-    name: "Press-ons",
-    description: "Reusable sets made for you",
-    image:
-      "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=84",
-  },
-  {
-    name: "Removal",
-    description: "Gentle professional removal",
-    image:
-      "https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=1000&q=84",
-  },
-  {
-    name: "Refill",
-    description: "A fresh fill and flawless finish",
-    image: fallback,
-  },
-  {
-    name: "Nail art",
-    description: "Bespoke art and details",
-    image:
-      "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1000&q=84",
-  },
-];
-const designs: Choice[] = [
-  { name: "French", description: "Timeless", image: fallback },
-  {
-    name: "Chrome",
-    description: "Reflective",
-    image:
-      "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=84",
-  },
-  {
-    name: "Cat-eye",
-    description: "Dimensional",
-    image:
-      "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=84",
-  },
-  {
-    name: "Ombre",
-    description: "Soft blend",
-    image:
-      "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=900&q=84",
-  },
-  {
-    name: "Glitter",
-    description: "Sparkle",
-    image:
-      "https://images.unsplash.com/photo-1612887390768-f29b5c7f5c26?auto=format&fit=crop&w=900&q=84",
-  },
-  {
-    name: "Freestyle",
-    description: "Artist-led",
-    image:
-      "https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=900&q=84",
-  },
-];
-const shapes = ["Square", "Almond", "Oval", "Coffin", "Stiletto", "Round"];
-const lengths = ["Short", "Medium", "Long", "Extra-long"];
-const steps = ["Service", "Shape", "Length", "Design", "Date", "Details"];
-const swatches = [
-  "Nude",
-  "Pink",
-  "Red",
-  "Burgundy",
-  "Black",
-  "Purple",
-  "Blue",
-  "Gold",
-];
-const swatchHex = [
-  "#e9d3c3",
-  "#efa0bc",
-  "#bf234b",
-  "#75233e",
-  "#171417",
-  "#765197",
-  "#4b688e",
-  "#d1aa4f",
-];
-const whatsappNumber = "2347087777511";
+const services = booking.services;
+const designs = booking.designs;
+const shapes = booking.shapes;
+const lengths = booking.lengths;
+const steps = booking.steps;
+const swatches = booking.swatches;
+const swatchHex = booking.swatchHex;
+const whatsappNumber = client.whatsappNumber;
 const whatsappUrl = (
-  message = "Hello Joy, I would like to book a nail appointment with DE_JOY ARTISTRY.",
+  message = `Hello ${client.ownerName}, I would like to make a booking with ${client.brandName}.`,
 ) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 const imgError = (event: React.SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.onerror = null;
@@ -198,13 +100,13 @@ function RouteReset() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     const titles: Record<string, string> = {
-      "/": "Luxury Nail Studio in Abuja",
+      "/": `${client.businessType} in ${client.city}`,
       "/services": "Nail Services",
       "/book": "Book an Appointment",
       "/privacy": "Privacy Policy",
       "/terms": "Terms of Use",
     };
-    document.title = `${titles[pathname] || "Luxury Nail Studio in Abuja"} | DE_JOY ARTISTRY`;
+    document.title = `${titles[pathname] || `${client.businessType} in ${client.city}`} | ${client.brandName}`;
   }, [pathname]);
   return null;
 }
@@ -253,7 +155,7 @@ function Home() {
               <em>at your fingertips.</em>
             </h1>
             <p>
-              From refined simplicity to bold self-expression, every DE_JOY set
+              From refined simplicity to bold self-expression, every {client.brandShort} set
               is designed to reflect your style and elevate how you feel.
             </p>
             <div className="hero-actions">
@@ -339,7 +241,7 @@ function Home() {
             />
           </div>
           <div className="philosophy-copy">
-            <span className="section-label">THE DE_JOY STANDARD</span>
+            <span className="section-label">THE {client.brandShort} STANDARD</span>
             <h2>
               Considered care.
               <br />
@@ -372,7 +274,7 @@ function Home() {
           <SectionHead
             label="FIND YOUR APPOINTMENT"
             title="Begin with the right service"
-            text="Choose the closest starting point. Joy will personally confirm the final design, timing, availability, and price."
+            text={`Choose the closest starting point. ${client.ownerName} will personally confirm the final details, timing, availability, and price.`}
           />
           <div className="route-grid">
             <article>
@@ -415,7 +317,7 @@ function Home() {
             <h2>Designed to feel effortless</h2>
             <p>
               Make your selections at your pace. Your request opens in WhatsApp,
-              ready for Joy to review personally.
+              ready for {client.ownerName} to review personally.
             </p>
           </header>
           <div className="journey-grid">
@@ -436,7 +338,7 @@ function Home() {
             </article>
             <article>
               <span>03</span>
-              <h3>Confirm with Joy</h3>
+              <h3>Confirm with {client.ownerName}</h3>
               <p>
                 Send the prepared request on WhatsApp and receive availability
                 and final pricing.
@@ -471,7 +373,7 @@ function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              Chat with Joy <MessageCircle />
+              Chat with {client.ownerName} <MessageCircle />
             </a>
           </div>
         </div>
@@ -485,12 +387,12 @@ function Services() {
       <PageIntro
         label="SERVICES & INSPIRATION"
         title="Choose your starting point"
-        text="Select a service and explore a design direction. Your exact set and final price are confirmed personally with Joy."
+        text={`Select a service and explore a design direction. Your exact set and final price are confirmed personally with ${client.ownerName}.`}
       />
       <section className="page-section services-editorial" aria-labelledby="services-grid-heading">
         <div className="container services-container">
           <header className="services-heading">
-            <span className="section-label">THE DE_JOY EXPERIENCE</span>
+            <span className="section-label">THE {client.brandShort} EXPERIENCE</span>
             <h2 id="services-grid-heading">Artistry for every detail.</h2>
             <p>Explore considered nail services shaped around your style, comfort, and occasion.</p>
           </header>
@@ -505,7 +407,7 @@ function Services() {
                   <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <img
                     src={item.image}
-                    alt={`${item.name} service by DE_JOY Artistry`}
+                    alt={`${item.name} service by ${client.brandName}`}
                     onError={imgError}
                     loading="lazy"
                     decoding="async"
@@ -526,7 +428,7 @@ function Services() {
           <SectionHead
             label="INSPIRATION"
             title="Find your direction"
-            text="Choose a look as your starting point, bring your own reference, or leave the creative direction to Joy."
+            text={`Choose a look as your starting point, bring your own reference, or leave the creative direction to ${client.ownerName}.`}
           />
           <div className="gallery-grid">
             {designs.map((item) => (
@@ -558,13 +460,13 @@ function Book() {
   const requestedService = params.get("service");
   const initialService = services.some((item) => item.name === requestedService)
     ? requestedService!
-    : "Gel";
+    : booking.defaultService;
   const [step, setStep] = useState(0),
     [service, setService] = useState(initialService),
-    [shape, setShape] = useState("Almond"),
-    [length, setLength] = useState("Medium"),
-    [design, setDesign] = useState("Cat-eye"),
-    [colour, setColour] = useState("Burgundy"),
+    [shape, setShape] = useState(booking.defaults.shape),
+    [length, setLength] = useState(booking.defaults.length),
+    [design, setDesign] = useState(booking.defaults.design),
+    [colour, setColour] = useState(booking.defaults.colour),
     [customColour, setCustomColour] = useState(""),
     [date, setDate] = useState(""),
     [name, setName] = useState(""),
@@ -589,7 +491,7 @@ function Book() {
   };
   const summary = useMemo(
     () =>
-      `Hello Joy, I would like to request an appointment with DE_JOY ARTISTRY.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date}\n\nMY SELECTION\nService: ${service}\nShape: ${shape}\nLength: ${length}\nDesign: ${design}\nColour: ${customColour || colour}\n\nI can share reference photos of the design here in this chat.\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
+      `Hello ${client.ownerName}, I would like to request a booking with ${client.brandName}.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date}\n\nMY SELECTION\n${booking.steps[0]}: ${service}\n${booking.steps[1]}: ${shape}\n${booking.steps[2]}: ${length}\n${booking.steps[3]}: ${design}\n${booking.finishLabel}: ${customColour || colour}\n\n${booking.referenceLine}\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
     [
       name,
       phone,
@@ -648,10 +550,10 @@ function Book() {
   const reset = () => {
     setStep(0);
     setService(initialService);
-    setShape("Almond");
-    setLength("Medium");
-    setDesign("Cat-eye");
-    setColour("Burgundy");
+    setShape(booking.defaults.shape);
+    setLength(booking.defaults.length);
+    setDesign(booking.defaults.design);
+    setColour(booking.defaults.colour);
     setCustomColour("");
     setDate("");
     setName("");
@@ -664,7 +566,7 @@ function Book() {
       <PageIntro
         label="BOOKING ENQUIRY"
         title="Build your appointment"
-        text="A guided six-step booking request designed for clarity. Your preferred date and final price are confirmed personally with Joy."
+        text={`A guided six-step booking request designed for clarity. Your preferred date and final price are confirmed personally with ${client.ownerName}.`}
       />
       <div className="booking-assurance" aria-label="Booking assurances">
         <span><Clock3 /> About 3 minutes</span>
@@ -756,7 +658,7 @@ function Book() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <MessageCircle /> Send to Joy on WhatsApp
+                    <MessageCircle /> Send to {client.ownerName} on WhatsApp
                   </a>
                 ) : (
                   <button
@@ -789,22 +691,22 @@ function Book() {
                 onError={imgError}
               />
               <h2>{service}</h2>
-              <span className="summary-status"><i /> Appointment draft</span>
+              <span className="summary-status"><i /> {booking.summaryStatus}</span>
               <dl>
                 <div>
-                  <dt>Shape</dt>
+                  <dt>{steps[1]}</dt>
                   <dd>{shape}</dd>
                 </div>
                 <div>
-                  <dt>Length</dt>
+                  <dt>{steps[2]}</dt>
                   <dd>{length}</dd>
                 </div>
                 <div>
-                  <dt>Design</dt>
+                  <dt>{steps[3]}</dt>
                   <dd>{design}</dd>
                 </div>
                 <div>
-                  <dt>Colour</dt>
+                  <dt>{booking.finishLabel}</dt>
                   <dd>{customColour || colour}</dd>
                 </div>
                 <div>
@@ -813,10 +715,10 @@ function Book() {
                 </div>
               </dl>
               <p className="summary-note">
-                <Sparkles /> Final price is provided after Joy reviews your
+                <Sparkles /> Final price is provided after {client.ownerName} reviews your
                 choices.
               </p>
-              <small className="summary-disclaimer">Submitting this form sends an appointment request. Your booking is confirmed only after Joy replies.</small>
+              <small className="summary-disclaimer">Submitting this form sends a {booking.requestNoun} request. Your booking is confirmed only after {client.ownerName} replies.</small>
             </aside>
           </div>
         </div>
@@ -828,7 +730,7 @@ function BookingStep(p: any) {
   const d = p.data as BookingData;
   if (p.step === 0)
     return (
-      <Panel title="Select a service" text="What would you like to book?">
+      <Panel title={booking.panels[0].title} text={booking.panels[0].text}>
         <div className="option-grid">
           {services.map((item) => (
             <Option
@@ -846,8 +748,8 @@ function BookingStep(p: any) {
   if (p.step === 1)
     return (
       <Panel
-        title="Choose a shape"
-        text="Select the closest shape to your preferred look."
+        title={booking.panels[1].title}
+        text={booking.panels[1].text}
       >
         <div className="shape-grid">
           {shapes.map((item, index) => (
@@ -858,7 +760,7 @@ function BookingStep(p: any) {
               aria-pressed={d.shape === item}
               key={item}
             >
-              <span className={`nail shape-${index}`} />
+              {booking.showShapeVisuals && <span className={`nail shape-${index}`} />}
               <b>{item}</b>
               {d.shape === item && (
                 <i>
@@ -873,8 +775,8 @@ function BookingStep(p: any) {
   if (p.step === 2)
     return (
       <Panel
-        title="Choose a length"
-        text="You can adjust the exact length during consultation."
+        title={booking.panels[2].title}
+        text={booking.panels[2].text}
       >
         <div className="length-grid">
           {lengths.map((item, index) => (
@@ -888,14 +790,7 @@ function BookingStep(p: any) {
               <span style={{ height: 38 + index * 18 }} />
               <b>{item}</b>
               <small>
-                {
-                  [
-                    "Easy everyday wear",
-                    "Balanced and versatile",
-                    "More room for art",
-                    "Maximum impact",
-                  ][index]
-                }
+                {booking.lengthHints[index]}
               </small>
               {d.length === item && (
                 <i>
@@ -910,8 +805,8 @@ function BookingStep(p: any) {
   if (p.step === 3)
     return (
       <Panel
-        title="Choose your design"
-        text="Pick a direction and colour, then add more detail later."
+        title={booking.panels[3].title}
+        text={booking.panels[3].text}
       >
         <div className="design-grid">
           {designs.map((item) => (
@@ -926,7 +821,7 @@ function BookingStep(p: any) {
           ))}
         </div>
         <div className="colour">
-          <label htmlFor="custom-colour">Colour direction</label>
+          <label htmlFor="custom-colour">{booking.finishTitle}</label>
           <div>
             {swatches.map((item, index) => (
               <button
@@ -949,7 +844,7 @@ function BookingStep(p: any) {
             id="custom-colour"
             value={d.customColour}
             onChange={(e: any) => p.setCustomColour(e.target.value)}
-            placeholder="Or describe your preferred colour"
+            placeholder={booking.finishPlaceholder}
           />
         </div>
       </Panel>
@@ -958,7 +853,7 @@ function BookingStep(p: any) {
     return (
       <Panel
         title="Choose a preferred date"
-        text="Your date is a request until Joy confirms availability."
+        text={`Your date is a request until ${client.ownerName} confirms availability.`}
       >
         <label className="date-field">
           <CalendarDays />
@@ -976,7 +871,7 @@ function BookingStep(p: any) {
         <Info
           icon={<Sparkles />}
           title="Personal confirmation"
-          text="Joy will review your date and confirm availability on WhatsApp."
+          text={`${client.ownerName} will review your date and confirm availability on WhatsApp.`}
         />
       </Panel>
     );
@@ -1007,21 +902,21 @@ function BookingStep(p: any) {
             placeholder="+234 800 000 0000"
             aria-describedby="phone-help"
           />
-          <small id="phone-help">Include your country code so Joy can confirm your appointment.</small>
+          <small id="phone-help">Include your country code so {client.ownerName} can confirm your {booking.requestNoun}.</small>
         </label>
         <label className="wide">
           <span>Notes or inspiration</span>
           <textarea
             value={d.notes}
             onChange={(e: any) => p.setNotes(e.target.value)}
-            placeholder="Describe your colour, details, occasion or inspiration..."
+            placeholder={booking.notesPlaceholder}
           />
         </label>
       </div>
       <Info
         icon={<MessageCircle />}
         title="Personal, not automated"
-        text="Your details prepare one WhatsApp message. No payment is taken and no appointment is confirmed until Joy replies."
+        text={`Your details prepare one WhatsApp message. No payment is taken and no ${booking.requestNoun} is confirmed until ${client.ownerName} replies.`}
       />
     </Panel>
   );
@@ -1146,8 +1041,8 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="logo" to="/" aria-label="DE_JOY ARTISTRY home">
-          <span className="logo-mark"><b>DE_JOY</b><i /></span>
+        <Link className="logo" to="/" aria-label={`${client.brandName} home`}>
+          <span className="logo-mark"><b>{client.brandShort}</b><i /></span>
           <span>ARTISTRY</span>
         </Link>
         <nav aria-label="Primary navigation">
@@ -1187,10 +1082,10 @@ function FloatingWhatsApp() {
       href={whatsappUrl()}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with DE_JOY ARTISTRY on WhatsApp"
+      aria-label={`Chat with ${client.brandName} on WhatsApp`}
     >
       <MessageCircle />
-      <span>Chat with Joy</span>
+      <span>Chat with {client.ownerName}</span>
     </a>
   );
 }
@@ -1228,7 +1123,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <h2>Your choices</h2>
             <p>
               You may decide not to include optional details. To ask about
-              information previously shared, contact Joy through the WhatsApp
+              information previously shared, contact {client.ownerName} through the WhatsApp
               link provided on this website.
             </p>
           </>
@@ -1237,14 +1132,14 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <h2>Booking requests</h2>
             <p>
               Submitting or sending a request does not guarantee an appointment.
-              A booking is confirmed only after Joy responds with availability
+              A booking is confirmed only after {client.ownerName} responds with availability
               and any required next steps.
             </p>
             <h2>Services and pricing</h2>
             <p>
               Images and service descriptions are provided as inspiration. Final
               design suitability, timing, and price depend on the selected
-              service and are confirmed directly with Joy.
+              service and are confirmed directly with {client.ownerName}.
             </p>
             <h2>Client responsibility</h2>
             <p>
@@ -1256,7 +1151,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <p>
               You may use this website for genuine appointment enquiries.
               Content and branding may not be copied or republished without
-              permission from DE_JOY ARTISTRY.
+              permission from {client.brandName}.
             </p>
           </>
         )}
@@ -1276,11 +1171,11 @@ function Footer() {
       </div>
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link className="logo footer-logo" to="/" aria-label="DE_JOY ARTISTRY home">
-            <b>DE_JOY</b><span>ARTISTRY</span>
+          <Link className="logo footer-logo" to="/" aria-label={`${client.brandName} home`}>
+            <b>{client.brandShort}</b><span>{client.brandSuffix}</span>
           </Link>
           <p>Bespoke nail artistry shaped around your style, your moment, and the confidence you want to carry.</p>
-          <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with Joy on WhatsApp · +234 708 777 7511</a>
+          <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with {client.ownerName} on WhatsApp · {client.whatsappDisplay}</a>
         </div>
         <nav className="footer-column" aria-label="Explore">
           <b>Explore</b><Link to="/">Home</Link><Link to="/services">Services</Link><Link to="/book">Booking</Link><Link to="/store">Store</Link>
@@ -1293,7 +1188,7 @@ function Footer() {
         </nav>
       </div>
       <div className="footer-bottom">
-        <small>© 2026 DE_JOY ARTISTRY · Abuja, Nigeria</small>
+        <small>© 2026 {client.brandName} · {client.city}, {client.country}</small>
         <span><ShieldCheck /> Secure, personally confirmed service</span>
         <small>Website technology by PressCreates LLC</small>
       </div>
