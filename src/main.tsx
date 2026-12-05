@@ -496,8 +496,9 @@ function ReserveForm() {
     items: string[],
     value: string,
     pick: (v: string) => void,
+    extra = "",
   ) => (
-    <div className="chip-row">
+    <div className={`chip-row ${extra}`}>
       {items.map((item) => (
         <button
           type="button"
@@ -557,9 +558,9 @@ function ReserveForm() {
               </div>
             </div>
             <span className="reserve-label">Lunch</span>
-            {chips(r.lunch, time, setTime)}
+            {chips(r.lunch, time, setTime, "time-row")}
             <span className="reserve-label">Dinner</span>
-            {chips(r.dinner, time, setTime)}
+            {chips(r.dinner, time, setTime, "time-row")}
             <span className="reserve-label">Seating</span>
             {chips(r.seating, seating, setSeating)}
             <span className="reserve-label">Occasion</span>
