@@ -7,7 +7,7 @@
 
 export type Industry = "nails" | "chef";
 
-export type Choice = { name: string; description: string; image: string };
+export type Choice = { name: string; description: string; image: string; price?: number };
 
 export const client = {
   // Pick the industry preset: "nails" (beauty / nail tech) or "chef"
