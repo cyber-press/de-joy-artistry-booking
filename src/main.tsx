@@ -1431,9 +1431,12 @@ function Footer() {
           <span className="section-label">{booking.footerCta.label}</span>
           <h2>{booking.footerCta.heading}</h2>
         </div>
-        <Link className="btn footer-book" to="/book">{booking.footerCta.button} <ArrowRight /></Link>
+        <div className="footer-cta-actions">
+          <Link className="btn footer-book" to="/book">{booking.footerCta.button} <ArrowRight /></Link>
+          {booking.reservations && (<Link className="footer-cta-alt" to="/book?view=reservations">or reserve a table instead <ArrowRight /></Link>)}
+        </div>
       </div>
-      <div className="footer-inner">
+      <div className={`footer-inner${booking.footerInfo ? " has-info" : ""}`}>
         <div className="footer-brand">
           <Link className="logo footer-logo" to="/" aria-label={`${client.brandName} home`}>
             <b>{client.brandShort}</b><span>{client.brandSuffix}</span>
@@ -1442,7 +1445,7 @@ function Footer() {
           <a className="footer-contact" href={whatsappUrl()} target="_blank" rel="noreferrer"><MessageCircle /> Chat with {client.ownerName} on WhatsApp · {client.whatsappDisplay}</a>
         </div>
         <nav className="footer-column" aria-label="Explore">
-          <b>Explore</b><Link to="/">Home</Link><Link to="/services">Services</Link><Link to="/book">Booking</Link><Link to="/store">Store</Link>
+          <b>Explore</b><Link to="/">Home</Link><Link to="/services">Services</Link><Link to="/book">Booking</Link>{booking.reservations && (<Link to="/book?view=reservations">Reservations</Link>)}<Link to="/store">Store</Link>
         </nav>
         <nav className="footer-column" aria-label="Shop collections">
           <b>Shop</b><Link to="/collections/all">Shop all</Link>{booking.storeNav.map((item) => (<Link to={`/collections/${item.handle}`} key={item.handle}>{item.label}</Link>))}<Link to="/track-order">Track order</Link>
@@ -1450,10 +1453,16 @@ function Footer() {
         <nav className="footer-column" aria-label="Client care">
           <b>Client care</b><Link to="/shop/shipping">Shipping</Link><Link to="/shop/returns">Returns</Link><Link to="/shop/faq">FAQs</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link>
         </nav>
+        {booking.footerInfo && (
+          <div className="footer-column footer-info">
+            <b>{booking.footerInfo.title}</b>
+            {booking.footerInfo.lines.map((line) => (<span key={line}>{line}</span>))}
+          </div>
+        )}
       </div>
       <div className="footer-bottom">
         <small>© 2026 {client.brandName} · {client.city}, {client.country}</small>
-        <span><ShieldCheck /> Secure, personally confirmed service</span>
+        <span><ShieldCheck /> Personally confirmed by {client.ownerName}</span>
         <small>Website technology by PressCreates LLC</small>
       </div>
     </footer>

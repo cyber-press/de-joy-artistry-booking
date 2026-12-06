@@ -65,6 +65,7 @@ export type SpinPreset = {
     occasions: string[];
   };
   footerCta: { label: string; heading: string; button: string };
+  footerInfo?: { title: string; lines: string[] };
   requestNoun: string;
   referenceLine: string;
   notesPlaceholder: string;
@@ -174,6 +175,15 @@ const chefPreset: SpinPreset = {
   },
   footerBlurb: "Private chef experiences shaped around your table, your people, and the food you love.",
   footerCta: { label: "PERSONAL COOKING, THOUGHTFULLY PREPARED", heading: "Your next gathering starts here.", button: "Build your booking" },
+  footerInfo: {
+    title: "Visit & hours",
+    lines: [
+      "Abuja · at your home, or our chef's table",
+      "Lunch · 12:00 PM to 3:00 PM",
+      "Dinner · 5:00 PM to 9:00 PM",
+      "Orders taken daily, confirmed personally",
+    ],
+  },
   requestNoun: "booking",
   referenceLine: "I can share menu ideas and references here in this chat.",
   notesPlaceholder: "Describe your occasion, venue, dishes you love, or anything we should know...",
