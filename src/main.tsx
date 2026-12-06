@@ -102,7 +102,7 @@ function RouteReset() {
     const titles: Record<string, string> = {
       "/": `${client.businessType} in ${client.city}`,
       "/services": "Nail Services",
-      "/book": "Book an Appointment",
+      "/book": client.industry === "chef" ? "Book a Chef Experience" : "Book an Appointment",
       "/privacy": "Privacy Policy",
       "/terms": "Terms of Use",
     };
@@ -687,7 +687,7 @@ function Book() {
     [notes, setNotes] = useState(""),
     [copied, setCopied] = useState(false),
     [error, setError] = useState("");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; })();
   const selected = services.find((x) => x.name === service)!;
   const selectedDesign = designs.find((x) => x.name === design)!;
   const state: BookingData = {
@@ -724,7 +724,7 @@ function Book() {
     if (target > 4 && !date)
       return "Choose your preferred date before continuing.";
     if (target > 4 && date < today)
-      return "Choose today or a future date for your appointment request.";
+      return `Choose today or a future date for your ${booking.requestNoun} request.`;
     if (target > 5 && !name.trim())
       return "Enter your name before preparing the request.";
     if (target > 5 && !/^\+?[0-9 ()-]{10,20}$/.test(phone.trim()))
@@ -919,7 +919,7 @@ function Book() {
                 </div>
               )}
             </section>
-            <aside className="booking-summary" aria-label="Appointment summary" aria-live="polite">
+            <aside className="booking-summary" aria-label="Summary of your request" aria-live="polite">
               <span className="section-label">LIVE SUMMARY</span>
               <img
                 src={selected.image}
@@ -1368,7 +1368,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <h2>Information you choose to share</h2>
             <p>
               This website prepares a booking message from the name, contact
-              number, appointment preferences, and notes you enter. The current
+              number, {booking.requestNoun} preferences, and notes you enter. The current
               website does not create an account, process payment, or store your
               form entries in its own database.
             </p>
@@ -1382,7 +1382,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <p>
               Information you send is used to review your request, discuss the
               service, confirm availability and price, and communicate about
-              your appointment.
+              your {booking.requestNoun}.
             </p>
             <h2>Your choices</h2>
             <p>
@@ -1395,7 +1395,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
           <>
             <h2>Booking requests</h2>
             <p>
-              Submitting or sending a request does not guarantee an appointment.
+              Submitting or sending a request does not guarantee a confirmed {booking.requestNoun}.
               A booking is confirmed only after {client.ownerName} responds with availability
               and any required next steps.
             </p>
@@ -1413,7 +1413,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             </p>
             <h2>Website use</h2>
             <p>
-              You may use this website for genuine appointment enquiries.
+              You may use this website for genuine {booking.requestNoun} enquiries.
               Content and branding may not be copied or republished without
               permission from {client.brandName}.
             </p>
