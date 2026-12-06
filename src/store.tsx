@@ -166,7 +166,7 @@ function Catalogue({ title, category }: { title: string; category?: string }) {
             <details>
               <summary>Product type <ChevronDown /></summary>
               <div className="filter-options">
-                <span className="filter-note">Nail sets and artistry collections</span>
+                <span className="filter-note">Made to order, confirmed personally</span>
               </div>
             </details>
           </aside>
