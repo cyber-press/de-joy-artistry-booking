@@ -188,7 +188,7 @@ function Home() {
           </div>
         </div>
       </section>
-      <section className="value-strip" aria-label="Studio benefits">
+      <section className="value-strip" aria-label="Service highlights">
         <div className="container">
           <span>
             <Heart />
@@ -569,7 +569,7 @@ function ReserveForm() {
         </Panel>
         <Panel
           title="Your details"
-          text="So the restaurant can confirm your table and reach you."
+          text={`So ${client.ownerName} can confirm your table and reach you.`}
         >
           <div className="details">
             <input
@@ -688,6 +688,7 @@ function Book() {
     [copied, setCopied] = useState(false),
     [error, setError] = useState("");
   const today = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; })();
+  useEffect(() => { setError(""); }, [date, name, phone, service, shape, length, design, colour, customColour, notes]);
   const selected = services.find((x) => x.name === service)!;
   const selectedDesign = designs.find((x) => x.name === design)!;
   const state: BookingData = {
@@ -704,7 +705,7 @@ function Book() {
   };
   const summary = useMemo(
     () =>
-      `Hello ${client.ownerName}, I would like to request a booking with ${client.brandName}.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date}\n\nMY SELECTION\n${booking.steps[0]}: ${service}\n${booking.steps[1]}: ${shape}\n${booking.steps[2]}: ${length}\n${booking.steps[3]}: ${design}\n${booking.finishLabel}: ${customColour || colour}\n\n${booking.referenceLine}\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
+      `Hello ${client.ownerName}, I would like to request a booking with ${client.brandName}.\n\nName: ${name}\nPhone: ${phone || "Not provided"}\nPreferred date: ${date ? new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "Not selected"}\n\nMY SELECTION\n${booking.steps[0]}: ${service}\n${booking.steps[1]}: ${shape}\n${booking.steps[2]}: ${length}\n${booking.steps[3]}: ${design}\n${booking.finishLabel}: ${customColour || colour}\n\n${booking.referenceLine}\n\nNotes: ${notes || "None"}\n\nPlease confirm availability and the final price.`,
     [
       name,
       phone,
@@ -1402,7 +1403,7 @@ function Legal({ type }: { type: "privacy" | "terms" }) {
             <h2>Services and pricing</h2>
             <p>
               Images and service descriptions are provided as inspiration. Final
-              design suitability, timing, and price depend on the selected
+              {client.industry === "chef" ? "menu" : "design"} suitability, timing, and price depend on the selected
               service and are confirmed directly with {client.ownerName}.
             </p>
             <h2>Client responsibility</h2>
