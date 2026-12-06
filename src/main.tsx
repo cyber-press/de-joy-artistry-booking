@@ -416,6 +416,7 @@ function Services() {
                 <div className="service-copy">
                   <h2>{item.name}</h2>
                   <p>{item.description}</p>
+                  {item.price ? <span className="service-price">From ₦{(item.price / 100).toLocaleString("en-NG")}</span> : null}
                   <span className="service-action">Book this service <ArrowRight /></span>
                 </div>
               </Link>
@@ -928,6 +929,7 @@ function Book() {
                 onError={imgError}
               />
               <h2>{service}</h2>
+              {selected.price ? <span className="summary-price">From ₦{(selected.price / 100).toLocaleString("en-NG")}</span> : null}
               <span className="summary-status"><i /> {booking.summaryStatus}</span>
               <dl>
                 <div>

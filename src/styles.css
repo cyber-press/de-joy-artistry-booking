@@ -1712,3 +1712,6 @@ aside h2 {
     font-size: 0.94rem;
   }
 }
+
+.service-price{display:block;margin-top:.4rem;font-weight:700;font-size:.95rem;color:var(--brand)}
+.summary-price{display:block;margin-top:.25rem;font-weight:700;color:var(--brand)}

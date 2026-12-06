@@ -7,7 +7,7 @@
 
 export type Industry = "nails" | "chef";
 
-export type Choice = { name: string; description: string; image: string };
+export type Choice = { name: string; description: string; image: string; price?: number };
 
 export const client = {
   // Pick the industry preset: "nails" (beauty / nail tech) or "chef"
@@ -137,12 +137,12 @@ const nailsPreset: SpinPreset = {
 const chefPreset: SpinPreset = {
   steps: ["Package", "Guests", "Style", "Menu", "Date", "Details"],
   services: [
-    { name: "Private Dinner", description: "A chef cooks for you in your home", image: img("photo-1600891964092-4316c288032e") },
-    { name: "Meal Prep Week", description: "A week of meals, planned and prepared", image: img("photo-1547592180-85f173990554") },
-    { name: "Catering Event", description: "Weddings, parties and corporate events", image: img("photo-1555244162-803834f70033") },
-    { name: "Tasting Experience", description: "A multi-course chef's tasting at home", image: img("photo-1432139555190-58524dae6a55") },
-    { name: "Cooking Class", description: "Hands-on lessons in your kitchen", image: img("photo-1556910103-1c02745aae4d") },
-    { name: "Family Plan", description: "Recurring family meals, handled weekly", image: img("photo-1546069901-ba9599a7e63c") },
+    { name: "Private Dinner", description: "A chef cooks for you in your home", image: img("photo-1600891964092-4316c288032e"), price: 3800000 },
+    { name: "Meal Prep Week", description: "A week of meals, planned and prepared", image: img("photo-1547592180-85f173990554"), price: 8500000 },
+    { name: "Catering Event", description: "Weddings, parties and corporate events", image: img("photo-1555244162-803834f70033"), price: 15000000 },
+    { name: "Tasting Experience", description: "A multi-course chef's tasting at home", image: img("photo-1432139555190-58524dae6a55"), price: 4500000 },
+    { name: "Cooking Class", description: "Hands-on lessons in your kitchen", image: img("photo-1556910103-1c02745aae4d"), price: 3000000 },
+    { name: "Family Plan", description: "Recurring family meals, handled weekly", image: img("photo-1546069901-ba9599a7e63c"), price: 12000000 },
   ],
   shapes: ["2 guests", "4 guests", "6 guests", "8 guests", "10 guests", "10+ guests"],
   lengths: ["At your home", "Chef's table", "Drop-off only", "Full service"],
