@@ -103,6 +103,15 @@ function RouteReset() {
       "/": `${client.businessType} in ${client.city}`,
       "/services": "Nail Services",
       "/book": client.industry === "chef" ? "Book a Chef Experience" : "Book an Appointment",
+      "/store": "Store",
+      "/collections/all": "Shop all",
+      "/search": "Search the store",
+      "/cart": "Your bag",
+      "/checkout": "Checkout",
+      "/track-order": "Track your order",
+      "/shop/shipping": "Shipping & delivery",
+      "/shop/returns": "Returns",
+      "/shop/faq": "FAQs",
       "/privacy": "Privacy Policy",
       "/terms": "Terms of Use",
     };
@@ -280,7 +289,7 @@ function Home() {
             <article>
               <div className="route-media"><img src={services[2].image} alt="Sculpted nail extensions with a refined finish" loading="lazy" onError={imgError}/></div>
               <div className="route-card-copy">
-              <span className="route-number">01</span>
+              <span className="route-number" aria-hidden="true">01</span>
               <span className="section-label">STRUCTURE</span>
               <h2>Sculpted extensions &amp; refills</h2>
               <p>
@@ -295,7 +304,7 @@ function Home() {
             <article>
               <div className="route-media"><img src={services[3].image} alt="Glossy gel manicure and natural nail care" loading="lazy" onError={imgError}/></div>
               <div className="route-card-copy">
-              <span className="route-number">02</span>
+              <span className="route-number" aria-hidden="true">02</span>
               <span className="section-label">ESSENTIALS</span>
               <h2>Gel &amp; natural nail care</h2>
               <p>
@@ -322,7 +331,7 @@ function Home() {
           </header>
           <div className="journey-grid">
             <article>
-              <span>01</span>
+              <span aria-hidden="true">01</span>
               <h3>Choose your foundation</h3>
               <p>
                 Select the service, shape, and length that best matches your
@@ -330,14 +339,14 @@ function Home() {
               </p>
             </article>
             <article>
-              <span>02</span>
+              <span aria-hidden="true">02</span>
               <h3>Define your direction</h3>
               <p>
                 Add your design, colour, preferred date, and any helpful notes.
               </p>
             </article>
             <article>
-              <span>03</span>
+              <span aria-hidden="true">03</span>
               <h3>Confirm with {client.ownerName}</h3>
               <p>
                 Send the prepared request on WhatsApp and receive availability
@@ -577,18 +586,23 @@ function ReserveForm() {
               value={name}
               onChange={(e: any) => setName(e.target.value)}
               placeholder="Your name"
+              aria-label="Your name"
+              aria-required="true"
               autoComplete="name"
             />
             <input
               value={phone}
               onChange={(e: any) => setPhone(e.target.value)}
               placeholder="WhatsApp number, with country code"
+              aria-label="WhatsApp number, with country code"
+              aria-required="true"
               autoComplete="tel"
             />
             <textarea
               value={notes}
               onChange={(e: any) => setNotes(e.target.value)}
               placeholder="Special requests: window seat, a cake, allergies, anything we should know"
+              aria-label="Special requests"
               rows={3}
             />
           </div>
@@ -957,7 +971,7 @@ function Book() {
                 <Sparkles /> Final price is provided after {client.ownerName} reviews your
                 choices.
               </p>
-              <small className="summary-disclaimer">Submitting this form sends a {booking.requestNoun} request. Your booking is confirmed only after {client.ownerName} replies.</small>
+              <small className="summary-disclaimer">Submitting this form sends {/^[aeiou]/i.test(booking.requestNoun) ? "an" : "a"} {booking.requestNoun} request. Your booking is confirmed only after {client.ownerName} replies.</small>
             </aside>
           </div>
           </div>
@@ -1061,7 +1075,7 @@ function BookingStep(p: any) {
           ))}
         </div>
         <div className="colour">
-          <label htmlFor="custom-colour">{booking.finishTitle}</label>
+          <label htmlFor="custom-choice">{booking.finishTitle}</label>
           <div className={booking.finishStyle === "chips" ? "chips" : undefined}>
             {swatches.map((item, index) =>
               booking.finishStyle === "chips" ? (
@@ -1098,7 +1112,7 @@ function BookingStep(p: any) {
             )}
           </div>
           <input
-            id="custom-colour"
+            id="custom-choice"
             value={d.customColour}
             onChange={(e: any) => p.setCustomColour(e.target.value)}
             placeholder={booking.finishPlaceholder}
@@ -1119,7 +1133,7 @@ function BookingStep(p: any) {
             <input
               required
               type="date"
-              min={new Date().toISOString().slice(0, 10)}
+              min={(() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; })()}
               value={d.date}
               onChange={(e: any) => p.setDate(e.target.value)}
             />
